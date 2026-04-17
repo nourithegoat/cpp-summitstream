@@ -1,31 +1,99 @@
-Name: Muhamad Nouri Dawalibi
-Student Number: 101323415
-List of files:
-1. List.h (templated list with <T>)
-2. Conference.cc Conference.h (Contains conference meta data and a List of *Talks, Owns *Talks and Deletes them)
-3. Search.h (Contains Virtual Base class Search, K_Search, S_Search which are children of Search, and SK_Search, children of K_S.. and S_S..)
-4. SearchFactory.h (Create Search objects)
-5. Talk.cc Talk.h (Talk metaData and content)
-6. main.cc (launches Control)
-7. View.h View.cc (the view)
-8. Controller.h Controller.cc (The Controller)
-9. defs.h (Contains defined values to use)
-10. SummitStream.h SummitSteam.cc (Control Object)
-11. test.cc (Launches TestControl)
-12. TestControl.h TestControl.cc (Tester classes with control)
-13. Player.cc Player.h (Behaviour object on Talk)
-14. README.md (hey ure reading this lol)
----
-File Structure:
+# SummitStream
 
-**All files are in the root directory**
+SummitStream is a C++ console application for browsing conference talks, searching by speaker and keyword, building a playlist, and playing talk content through audio-only or audio/video playback modes.
 
----
-In order to run the program, please make sure to use ubuntu linux.
-1. Open a terminal
-2. Make sure to go to the appropriate folder directory where the files are stored
-3. Simply write "make" which wil give you two executables
-4. a3 and a3test, To run do ./(executable)
-5. To clean the object files and executables ie remove them, write "make clean" in your terminal
----
-eyyy no sore shoulders since i started this early lol
+This project was built for COMP 2404 Assignment 4 and focuses on object-oriented design, templates, inheritance, polymorphism, dynamic memory management, and testable controller logic.
+
+## Features
+
+- Browse all available conferences and their talks.
+- View the talks for a selected conference.
+- Search talks by speaker.
+- Search talks by keyword.
+- Search talks by both speaker and keyword.
+- Maintain a playlist of current search results.
+- Toggle between audio-only playback and audio/video playback.
+- Run an included test executable for assignment validation.
+
+## Project Structure
+
+```text
+.
+|-- Conference.cc/.h      # Conference metadata and owned Talk list
+|-- Controller.cc/.h      # Main application flow
+|-- List.h                # Templated list implementation
+|-- Player.cc/.h          # Audio and video playback behavior
+|-- Search.cc/.h          # Search hierarchy for speaker/keyword matching
+|-- SearchFactory.h       # Factory for creating Search objects
+|-- SummitStream.cc/.h    # Core collection of conferences and talks
+|-- Talk.cc/.h            # Talk metadata, keyword matching, and output
+|-- TestControl.cc/.h     # Test controller
+|-- Tester.cc/.h          # Test helpers
+|-- View.cc/.h            # Console user interface
+|-- main.cc               # Application entry point
+|-- test.cc               # Test entry point
+|-- media/                # Audio text content
+|-- videos/               # Video text content
+`-- Makefile              # Build targets
+```
+
+## Requirements
+
+- Linux or WSL/Ubuntu environment
+- `g++`
+- `make`
+
+The Makefile uses standard Unix commands, so building on native Windows PowerShell may require WSL, Git Bash, or small Makefile adjustments.
+
+## Build
+
+From the project root:
+
+```bash
+make
+```
+
+This creates two executables:
+
+- `a4` - the main SummitStream application
+- `a4test` - the test executable
+
+## Run
+
+Start the interactive application:
+
+```bash
+./a4
+```
+
+Run the tests:
+
+```bash
+./a4test
+```
+
+Clean generated object files and executables:
+
+```bash
+make clean
+```
+
+## How It Works
+
+`Controller` initializes a `SummitStream` object with conferences and talks, then uses `View` to present a menu-driven interface. Searches are represented by polymorphic `Search` objects:
+
+- `S_Search` matches talks by speaker.
+- `K_Search` matches talks by keyword.
+- `SK_Search` combines both speaker and keyword matching.
+
+Matching talks are stored in a templated `List<Talk*>` playlist. Playback is handled through the `Player` hierarchy, where `AudioPlayer` prints audio content and `VideoPlayer` extends playback with video content.
+
+## Notes
+
+- `Conference` owns its `Talk*` objects and releases them in its destructor.
+- `SummitStream` owns its `Conference*` objects and releases them in its destructor.
+- Media playback is simulated using text files from the `media/` and `videos/` directories.
+
+## Author
+
+Muhamad Nouri Dawalibi
